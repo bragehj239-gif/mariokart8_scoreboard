@@ -2,6 +2,7 @@ pub struct Player {
     name: String,
     score: f64,
     id: u32,
+    username: String,
 }
 
 impl Player {
@@ -44,13 +45,13 @@ impl Player {
 
     pub fn badge(&self) -> Badge {
         match self.score {
-            ..999.0 => Badge::Bronze,
-            1000.0..=1999.0 => Badge::Silver,
-            2000.0..=2999.0 => Badge::Gold,
-            3000.0..=3999.0 => Badge::Platinum,
-            4000.0..=4999.0 => Badge::Ruby,
-            5000.0..=5999.0 => Badge::Diamond,
-            6000.0..=6999.0 => Badge::Master,
+            ..1000.0 => Badge::Bronze,
+            1000.0..2000.0 => Badge::Silver,
+            2000.0..3000.0 => Badge::Gold,
+            3000.0..4000.0 => Badge::Platinum,
+            4000.0..5000.0 => Badge::Ruby,
+            5000.0..6000.0 => Badge::Diamond,
+            6000.0..7000.0 => Badge::Master,
             _ => Badge::Grandmaster,
         }
     }

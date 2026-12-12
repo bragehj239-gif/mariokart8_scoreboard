@@ -1,4 +1,6 @@
 mod elo_system;
+mod leaderboard;
+mod player;
 use elo_system::EloSystem;
 
 fn main() {
