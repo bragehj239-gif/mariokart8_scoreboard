@@ -1,13 +1,16 @@
 pub struct Player {
     name: String,
     score: f64,
+    id: u32,
 }
 
 impl Player {
-    pub fn new(name: String) -> Self {
-        Player {
-            name: name,
+    pub fn new(id: u32, name: String, username: String) -> Self {
+        Self {
+            name,
             score: 1000.0,
+            id,
+            username,
         }
     }
 
@@ -19,8 +22,24 @@ impl Player {
         self.score
     }
 
+    pub fn id(&self) -> u32 {
+        self.id
+    }
+
+    pub fn username(&self) -> &str {
+        &self.username
+    }
+
     pub fn update_score(&mut self, new_score: f64) {
         self.score = new_score;
+    }
+
+    pub fn change_name(&mut self, new_name: String) {
+        self.name = new_name;
+    }
+
+    pub fn change_username(&mut self, new_username: String) {
+        self.username = new_username;
     }
 
     pub fn badge(&self) -> Badge {
