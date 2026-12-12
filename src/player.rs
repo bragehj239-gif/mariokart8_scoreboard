@@ -7,11 +7,30 @@ pub struct Player {
 
 impl Player {
     pub fn new(id: u32, name: String, username: String) -> Self {
+        Self::validate_name(&name);
+        Self::validate_username(&username);
+
         Self {
             name,
             score: 1000.0,
             id,
             username,
+        }
+    }
+
+    fn validate_name(name: &str) {
+        if name.trim().is_empty() {
+            panic!("Name cannot be empty");
+        }
+    }
+
+    fn validate_username(username: &str) {
+        if username.trim().is_empty() {
+            panic!("Username cannot be empty");
+        }
+
+        if username.contains(char::is_whitespace) {
+            panic!("Username cannot contain whitespace");
         }
     }
 
@@ -36,10 +55,12 @@ impl Player {
     }
 
     pub fn change_name(&mut self, new_name: String) {
+        Self::validate_name(&new_name);
         self.name = new_name;
     }
 
     pub fn change_username(&mut self, new_username: String) {
+        Self::validate_username(&new_username);
         self.username = new_username;
     }
 

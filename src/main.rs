@@ -1,14 +1,22 @@
 mod elo_system;
 mod leaderboard;
 mod player;
-use elo_system::EloSystem;
+
+use leaderboard::Leaderboard;
 
 fn main() {
-    let elo = EloSystem::new(32.0);
+    let mut leaderboard = Leaderboard::new();
 
-    let ratings = vec![3000.0, 200.0];
+    leaderboard.add_player("Mario".to_string(), "mario123".to_string());
+    leaderboard.add_player("Luigi".to_string(), "luigi123".to_string());
+    leaderboard.add_player("Yoshi".to_string(), "yoshi123".to_string());
 
-    let updated = elo.all_updated_ratings(&ratings);
+    match leaderboard.get_player_mut(2) {
+        Some(player) => player.update_score(1400.0),
+        None => panic!("Player not found"),
+    }
 
-    println!("{:?}", updated);
+    for player in leaderboard.sort_by_score() {
+        println!("{}: {}", player.name(), player.score());
+    }
 }
